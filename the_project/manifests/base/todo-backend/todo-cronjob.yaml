@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: todo-job
+spec:
+  schedule: "0 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: hello
+              image: alpine/curl:latest
+              imagePullPolicy: IfNotPresent
+              command:
+                - /bin/sh
+                - -c
+                - article=$(curl --silent --write-out "%{redirect_url}\n" https://en.wikipedia.org/wiki/Special:Random) && curl --json '{"title":"Read '${article}'"}' http://${BACKEND_SVC}:80/api/v1/todos
+              env:
+                - name: BACKEND_SVC
+                  value: "todo-backend-svc"
+          restartPolicy: Never

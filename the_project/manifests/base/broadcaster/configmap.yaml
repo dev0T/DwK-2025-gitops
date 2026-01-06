@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: broadcaster-cm
+data:
+  nats_host: "my-nats"
+  nats_port: "4222"
+  env: "development"

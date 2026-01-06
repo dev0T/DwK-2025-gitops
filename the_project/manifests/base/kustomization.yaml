@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - pv
+  - todo-backend
+  - todo-app
+  - broadcaster
+  - ingress.yaml
+  #- gateway.yaml
+  #- route.yaml

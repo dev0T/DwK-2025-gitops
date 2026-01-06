@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-app-dep
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: todo-app
+  template:
+    metadata:
+      labels:
+        app: todo-app
+    spec:
+      volumes:
+        - name: shared-files
+          persistentVolumeClaim:
+            claimName: project-vc
+      containers:
+        - name: todo-app
+          image: project/todo-app
+          resources:
+            requests:
+              cpu: "10m"
+              memory: "50Mi"
+            limits:
+              cpu: "50m"
+              memory: "100Mi"
+          volumeMounts:
+            - name: shared-files
+              mountPath: /app/public
+          env:
+            - name: PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: todo-app-cm
+                  key: port
+            - name: HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: todo-app-cm
+                  key: host
+            - name: ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: todo-app-cm
+                  key: env
